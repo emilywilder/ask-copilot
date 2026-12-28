@@ -85,14 +85,13 @@ These came from the original request. Every change must keep them true.
 
 ## PowerShell gotchas found in this project
 
-- Comment-based help is ignored if it sits directly under another comment line. Keep the blank line between
-  `#Requires -Version 7.2` and `<#`.
-- The reverse also bites: a `#` comment directly under `#>` is appended to the last help section (it showed up
-  under the last example, then broke the last `.LINK`). Keep comments below `[CmdletBinding()]`/`[OutputType()]`.
-- Variable names are case-insensitive: any `$help` variable collides with the `-Help` switch. The CLI help
-  probe uses `$cliHelpText` for this reason.
+General ones, such as where comments can go around comment-based help, are in the shared
+[PowerShell rule](https://github.com/emilywilder/dotfiles/blob/main/claude/.claude/rules/powershell.md)
+(`~/.claude/rules/powershell.md`).
+
+- The CLI help probe uses `$cliHelpText`, because a `$help` variable would collide with the `-Help` switch.
 - Inside PowerShell, `--help` arrives as a plain string in `$Question`, not as a parameter.
-- `@($null).Count` is 1; test `$Question -and $Question.Count -eq 1`.
+- To check for a single argument, test `$Question -and $Question.Count -eq 1`.
 
 ## Testing
 
@@ -114,4 +113,4 @@ PowerShell, Copilot CLI and 1Password may not be installable in Claude's workspa
   `pwsh -File` with and without a pipe, glow missing with `-Glow on`, every help form, and parse-check with
   `[Parser]::ParseFile`.
 - Also verify the child environment has `COPILOT_ALLOW_ALL` and `GH_TOKEN` stripped and the temp directory is removed.
-- Real Copilot and 1Password behaviour can only be checked by the user on Windows; say so when reporting.
+- Real Copilot and 1Password behaviour can only be checked by the user on Windows.
